@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Digitaler Countdown zur Tag- und Nachtgleiche von Jehowarh</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #0f0c29, #302b63, #24243e);
+    color: #00ff00;
+    font-family: 'Orbitron', monospace;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 2em;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-size: 1.2em;
+    margin-bottom: 40px;
+    color: #88ff88;
+  }
+
+  .countdown {
+    display: flex;
+    gap: 20px;
+    font-size: 4em;
+  }
+
+  .unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .number {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 20px 15px;
+    border-radius: 10px;
+    min-width: 80px;
+    text-align: center;
+    box-shadow: 0 0 20px #00ff00;
+    transition: all 0.3s ease;
+  }
+
+  .label {
+    font-size: 0.4em;
+    margin-top: 5px;
+    color: #88ff88;
+  }
+</style>
+</head>
+<body>
+<h1>Countdown zur nächsten Tag- und Nachtgleiche</h1>
+<h2>Ein Geschenk von Jehowarh</h2>
+
+<div class="countdown">
+  <div class="unit">
+    <div class="number" id="days">0</div>
+    <div class="label">Tage</div>
+  </div>
+  <div class="unit">
+    <div class="number" id="hours">0</div>
+    <div class="label">Stunden</div>
+  </div>
+  <div class="unit">
+    <div class="number" id="minutes">0</div>
+    <div class="label">Minuten</div>
+  </div>
+  <div class="unit">
+    <div class="number" id="seconds">0</div>
+    <div class="label">Sekunden</div>
+  </div>
+</div>
+
+<script>
+  const equinoxes = [
+    { month: 2, day: 20, hour: 4, minute: 14 },  // Frühling 2026
+    { month: 8, day: 23, hour: 14, minute: 50 }  // Herbst 2026
+  ];
+
+  function getNextEquinox() {
+    const now = new Date();
+    for (let eq of equinoxes) {
+      let eqDate = new Date(Date.UTC(now.getUTCFullYear(), eq.month, eq.day, eq.hour, eq.minute));
+      if (eqDate > now) return eqDate;
+    }
+    let nextYear = now.getUTCFullYear() + 1;
+    let eq = equinoxes[0]; 
+    return new Date(Date.UTC(nextYear, eq.month, eq.day, eq.hour, eq.minute));
+  }
+
+  function updateCountdown() {
+    const nextEquinox = getNextEquinox();
+    const now = new Date();
+    const distance = nextEquinox - now;
+
+    if (distance < 0) return;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = hours;
+    document.getElementById("minutes").textContent = minutes;
+    document.getElementById("seconds").textContent = seconds;
+  }
+
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+</script>
+</body>
+</html>
